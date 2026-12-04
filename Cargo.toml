@@ -2,5 +2,19 @@
 name = "which-way"
 version = "0.1.0"
 edition = "2024"
+license = "MIT"
+description = "Shows whether each app uses Wayland natively or XWayland, and flags launch options that did not take effect"
 
 [dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+comfy-table = "8.0.1"
+ksni = { version = "0.3.8", features = ["blocking"] }
+netlink-packet-core = "0.9.0"
+netlink-packet-sock-diag = "0.5.0"
+netlink-sys = "0.9.0"
+notify-rust = "4.19.0"
+procfs = { version = "0.18.0", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+x11rb = { version = "0.14.0", features = ["res"] }

@@ -1,0 +1,12 @@
+[Unit]
+Description=which-way tray icon (Wayland / XWayland inspector)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/which-way tray
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

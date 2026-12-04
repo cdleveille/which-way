@@ -1,0 +1,41 @@
+# Builds the package from this local checkout:
+#   cd packaging && makepkg -si
+pkgname=which-way
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Tray app and CLI showing whether apps use Wayland natively or XWayland"
+arch=('x86_64' 'aarch64')
+license=('MIT')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo')
+optdepends=('gnome-shell-extension-appindicator: tray icon on GNOME')
+options=('!lto')
+
+_srcroot="$startdir/.."
+
+prepare() {
+  cd "$_srcroot"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
+}
+
+build() {
+  cd "$_srcroot"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR="$srcdir/target"
+  cargo build --frozen --release
+}
+
+check() {
+  cd "$_srcroot"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR="$srcdir/target"
+  cargo test --frozen --release
+}
+
+package() {
+  install -Dm755 "$srcdir/target/release/which-way" "$pkgdir/usr/bin/which-way"
+  install -Dm644 "$startdir/which-way.service" "$pkgdir/usr/lib/systemd/user/which-way.service"
+  install -Dm644 "$_srcroot/README.md" "$pkgdir/usr/share/doc/which-way/README.md"
+  install -Dm644 "$_srcroot/LICENSE" "$pkgdir/usr/share/licenses/which-way/LICENSE"
+}
