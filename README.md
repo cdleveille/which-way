@@ -96,8 +96,9 @@ it's open. (Clicking any menu item closes the menu. The tray host does that, and
 change it.) In the background it re-scans every 3 seconds (`--interval`) and only updates the
 tray when something changed. `which-way tray --games` leaves out the **Other apps** submenu.
 
-The icon changes from `video-display` to `dialog-warning` while any mismatch exists. Hover over it
-for a summary.
+The icon is always `video-display`; it doesn't change or flash on a mismatch. Mismatches show up
+in the menu (marked `⚠`) and in the tooltip when you hover over the icon. Use `--notify` if you
+do want to be alerted.
 
 ### Steam launch options to check
 

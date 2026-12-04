@@ -278,12 +278,6 @@ impl WhichWayTray {
         }
         parts.join(" · ")
     }
-
-    fn has_mismatch(&self) -> bool {
-        self.result
-            .as_ref()
-            .is_some_and(|r| r.clients.iter().any(|c| c.mismatch && !c.is_display_server))
-    }
 }
 
 impl ksni::Tray for WhichWayTray {
@@ -297,26 +291,14 @@ impl ksni::Tray for WhichWayTray {
         "which-way".into()
     }
 
+    /// Always the same calm icon: mismatches are shown in the menu and tooltip, not by changing
+    /// or flashing the icon (NeedsAttention makes Plasma pulse it).
     fn icon_name(&self) -> String {
-        if self.error.is_some() {
-            "dialog-error".into()
-        } else if self.has_mismatch() {
-            "dialog-warning".into()
-        } else {
-            "video-display".into()
-        }
-    }
-
-    fn attention_icon_name(&self) -> String {
-        "dialog-warning".into()
+        "video-display".into()
     }
 
     fn status(&self) -> Status {
-        if self.has_mismatch() {
-            Status::NeedsAttention
-        } else {
-            Status::Active
-        }
+        Status::Active
     }
 
     fn tool_tip(&self) -> ToolTip {
